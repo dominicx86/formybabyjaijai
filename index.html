@@ -1,0 +1,479 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Birthday Letter For My Love</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(
+                ellipse at top,
+                #a32c42,
+                #650e22 65%,
+                #390713
+            );
+            color: #fff2e6;
+            font-family: Georgia, serif;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 6%;
+            border-bottom: 1px solid #ffffff30;
+            font-size: 12px;
+            letter-spacing: 3px;
+        }
+
+        /* Main Section */
+        .container {
+            position: relative;
+            max-width: 800px;
+            margin: auto;
+            padding: 60px 20px;
+        }
+
+        .eyebrow {
+            font-family: Arial, sans-serif;
+            font-size: 10px;
+            letter-spacing: 4px;
+            color: #eab3b9;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: clamp(45px, 8vw, 80px);
+            font-weight: normal;
+            line-height: 1.05;
+            margin-bottom: 20px;
+        }
+
+        .subtitle {
+            font-style: italic;
+            font-size: 17px;
+            color: #eac4c5;
+            line-height: 1.6;
+        }
+
+        /* Envelope */
+        .envelope {
+            width: 280px;
+            height: 180px;
+            position: relative;
+            margin: 60px auto 35px;
+            background: #c06b72;
+            border-radius: 5px;
+            box-shadow: 0 18px 45px #24000866;
+            cursor: pointer;
+            transition: transform 0.4s;
+        }
+
+        .envelope:hover {
+            transform: translateY(-8px);
+        }
+
+        .insert {
+            position: absolute;
+            left: 16px;
+            right: 16px;
+            top: -20px;
+            height: 150px;
+            background: #fff1df;
+            color: #812239;
+            border: 1px solid #e3c5ae;
+            border-radius: 4px;
+            padding: 18px;
+            font-style: italic;
+        }
+
+        .front {
+            position: absolute;
+            inset: 0;
+            background: #b24a58;
+            clip-path: polygon(
+                0 0, 50% 52%, 100% 0,
+                100% 100%, 0 100%
+            );
+        }
+
+        .bottom {
+            position: absolute;
+            inset: 0;
+            background: #c05c68;
+            clip-path: polygon(
+                0 100%, 50% 35%, 100% 100%
+            );
+        }
+
+        .flap {
+            position: absolute;
+            inset: 0;
+            background: #d07b82;
+            clip-path: polygon(
+                0 0, 100% 0, 50% 62%
+            );
+        }
+
+        /* Heart Wax Seal */
+        .seal {
+            position: absolute;
+            left: calc(50% - 25px);
+            top: 80px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: radial-gradient(
+                circle at 35% 30%,
+                #b52b42,
+                #7d0b22
+            );
+            border: 3px double #d36b7c;
+            display: grid;
+            place-items: center;
+            font-size: 28px;
+            box-shadow: 0 4px 7px #650b22aa;
+        }
+
+        /* Buttons */
+        button {
+            background: transparent;
+            color: #ffe9df;
+            border: 1px solid #d29b9f;
+            border-radius: 30px;
+            padding: 15px 30px;
+            font-size: 11px;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #ffffff20;
+            transform: scale(1.05);
+        }
+
+        /* Love Letter Paper */
+        .letter {
+            display: none;
+            position: relative;
+            background: #fff2df;
+            color: #772138;
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 40px 35px;
+            text-align: left;
+            border: 6px double #c48d85;
+            box-shadow: 0 15px 50px #21000877;
+            animation: unfold 0.8s ease;
+        }
+
+        .letter-header {
+            text-align: center;
+            font-size: 10px;
+            letter-spacing: 4px;
+            margin-bottom: 30px;
+        }
+
+        .letter h2 {
+            font-size: 35px;
+            font-weight: normal;
+            font-style: italic;
+            margin-bottom: 25px;
+        }
+
+        .letter p {
+            font-size: 17px;
+            line-height: 1.9;
+            margin-bottom: 20px;
+        }
+
+        .signature {
+            font-style: italic;
+            font-size: 23px !important;
+            margin-top: 30px;
+        }
+
+        .close-button {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .close-button button {
+            color: #812239;
+            border-color: #b16d78;
+        }
+
+        .close-button button:hover {
+            background: #81223915;
+        }
+
+        /* Decorative Hearts */
+        .heart {
+            position: absolute;
+            color: #e4a1a9;
+            opacity: 0.25;
+            pointer-events: none;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .heart1 {
+            left: 5%;
+            top: 25%;
+            font-size: 35px;
+        }
+
+        .heart2 {
+            right: 5%;
+            top: 40%;
+            font-size: 45px;
+            animation-delay: 1s;
+        }
+
+        .heart3 {
+            left: 10%;
+            bottom: 10%;
+            font-size: 25px;
+            animation-delay: 2s;
+        }
+
+        .heart4 {
+            right: 10%;
+            bottom: 15%;
+            font-size: 30px;
+            animation-delay: 1.5s;
+        }
+
+        /* Footer */
+        footer {
+            padding: 25px;
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: #dba3ac;
+        }
+
+        /* Animations */
+        @keyframes unfold {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.96);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(-10deg);
+            }
+
+            50% {
+                transform: translateY(-15px) rotate(10deg);
+            }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 480px) {
+            nav {
+                font-size: 9px;
+                letter-spacing: 2px;
+            }
+
+            .container {
+                padding: 45px 15px;
+            }
+
+            .letter {
+                padding: 30px 20px;
+            }
+
+            .letter h2 {
+                font-size: 28px;
+            }
+
+            .letter p {
+                font-size: 15px;
+            }
+
+            .envelope {
+                width: 250px;
+                height: 165px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <span>MY BABY'S BIRTHDAY</span>
+        <span>DECEMBER 2, 2026</span>
+    </nav>
+
+    <main class="container">
+
+        <!-- Floating Hearts -->
+        <span class="heart heart1">♡</span>
+        <span class="heart heart2">♡</span>
+        <span class="heart heart3">♥</span>
+        <span class="heart heart4">♡</span>
+
+        <!-- Heading -->
+        <div class="eyebrow">
+            HAPPYY BIRTHDAYYY
+        </div>
+
+        <h1>
+            To the love<br>
+            <i>of my life.</i>
+        </h1>
+
+        <p class="subtitle">
+            A little piece of my heart,
+            written just for you.
+        </p>
+
+        <!-- Closed Envelope -->
+        <div id="closed-letter">
+
+            <div class="envelope"
+                 role="button"
+                 tabindex="0"
+                 aria-label="Open love letter"
+                 onclick="openLetter()"
+                 onkeydown="if(event.key === 'Enter' || event.key === ' ') {
+                     event.preventDefault();
+                     openLetter();
+                 }">
+
+                <div class="insert">
+                    For my favorite person ♡
+                </div>
+
+                <div class="front"></div>
+                <div class="bottom"></div>
+                <div class="flap"></div>
+                <div class="seal">♥</div>
+
+            </div>
+
+            <button onclick="openLetter()">
+                OPEN MY LETTER ♡
+            </button>
+
+        </div>
+
+        <!-- Love Letter Content -->
+        <div class="letter" id="opened-letter">
+
+            <div class="letter-header">
+                
+            </div>
+
+            <h2>To my dearest baby jaijai,</h2>
+
+            <!-- WRITE YOUR LOVE LETTER HERE -->
+
+            <p>
+                First of all, happy happy birthday to the woman I love. I thank God for giving you the gift of life and I hope that God will 
+                continue to bless you with his beautiful blessings. I want you to know how much you mean to me, my love. I am so grateful that 
+                I have you in my life and I hope you know how special you are to me. I appreciate everything about you baby, your kindness, 
+                your love, your patience, your efforts, it means a lot to me. I hope today reminds you of how much loved and appreciated you are. 
+                Thank you for being part of my love and for bringing me so much happiness, you don’t know how much you changed my life when you came, 
+                it made everything feel lighter and better. I am so proud of the person you are, the person you are becoming, and everything you’ve overcome. 
+            </p>
+
+            <p>
+                I hope that God gives you all the happiness you deserve in this life babe, may all your silent prayers be answered and all your dreams turn 
+                into reality. I am glad that you are surrounded with the most beautiful people, it makes me so much happy seeing you feeling so special and 
+                loved by them. I wish you good health, happiness, more genuine friendships, more love, comfort, and more money (to spoil me emz). 
+            </p>
+
+            <p>
+                Thank you for simply being in my life, lovelove. You bring so much comfort and warmth into my world. Thank you for being with me during zero days, 
+                paldo days, sad days, and happy days. I am lucky enough to have you in my life, to be your partner and also your best friend. May you always remain 
+                to be the kind, understanding, gentle, and bright person you are. I am so excited to spend forever with you babe, to buy you more makeups, 
+                your cravings, your wants, and everything. I am so excited to win in life and give you the world that you deserve. May God bless our relationship 
+                more and keep our faith and love stronger to each other. Know that I am always here for you my love, even on the slowest days, I’ll always be there 
+                for you. I love youuu soo sooo much babyyyy, welcomeee to legalityyy! MWUAAAHHH!!
+            </p>
+
+            <p>
+                
+            </p>
+
+            <p>
+                
+            </p>
+
+            <!-- YOUR SIGNATURE -->
+            <p class="signature">
+                Yours Truly,<br>
+                Jethro ♡
+            </p>
+
+            <div class="close-button">
+                <button onclick="closeLetter()">
+                    CLOSE LETTER
+                </button>
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer>
+        MADE WITH LOVE, ONLY FOR MY BABY.
+    </footer>
+
+    <script>
+        function openLetter() {
+            document.getElementById(
+                "closed-letter"
+            ).style.display = "none";
+
+            document.getElementById(
+                "opened-letter"
+            ).style.display = "block";
+
+            document.getElementById(
+                "opened-letter"
+            ).scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        }
+
+        function closeLetter() {
+            document.getElementById(
+                "opened-letter"
+            ).style.display = "none";
+
+            document.getElementById(
+                "closed-letter"
+            ).style.display = "block";
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        }
+    </script>
+
+</body>
+</html>
